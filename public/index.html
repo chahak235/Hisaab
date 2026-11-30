@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d2e">
+  <meta name="description" content="Hisaab: a spoken work diary for construction workers. Speak your day, build your 90-day record.">
+  <title>Hisaab · हिसाब</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app" aria-live="polite">
+    <!-- LOGIN -->
+    <section id="view-login" class="view" hidden>
+      <div class="brand"><div class="logo">₹</div><h1>Hisaab <span>हिसाब</span></h1></div>
+      <p class="tag" data-t="tagline"></p>
+      <div class="lang-cards" role="group" aria-label="Language">
+        <button class="lang-card" data-lang="hi"><b>हिंदी</b><small>Hindi</small></button>
+        <button class="lang-card" data-lang="mr"><b>मराठी</b><small>Marathi</small></button>
+        <button class="lang-card" data-lang="en"><b>English</b><small>अंग्रेज़ी</small></button>
+      </div>
+      <button id="demo-worker" class="btn big primary"><span class="ico">👷</span> <span data-t="demo"></span></button>
+      <details class="login-more">
+        <summary data-t="loginPhone"></summary>
+        <form id="login-form" class="form">
+          <input name="phone" inputmode="numeric" maxlength="10" placeholder="Phone (10 digits)" autocomplete="tel" required>
+          <input name="pin" inputmode="numeric" maxlength="4" type="password" placeholder="PIN (4 digits)" autocomplete="current-password" required>
+          <input name="name" placeholder="Name (only for new account)" autocomplete="name">
+          <div class="row"><button class="btn" type="submit" data-t="login"></button><button class="btn ghost" type="button" id="signup-btn" data-t="signup"></button></div>
+          <p class="err" id="login-err"></p>
+        </form>
+        <div class="row small"><button class="link" id="demo-certifier">Demo: Gram Sevak / certifier</button></div>
+      </details>
+      <p class="fine">Demo data is fictional. Prototype for the India Runs on Voice hackathon.</p>
+    </section>
+
+    <!-- HOME -->
+    <section id="view-home" class="view" hidden>
+      <header class="top">
+        <div><small data-t="hello"></small> <b id="me-name"></b></div>
+        <div class="top-actions">
+          <select id="lang-select" aria-label="Language"><option value="hi">हिं</option><option value="mr">मरा</option><option value="en">EN</option></select>
+          <button class="icon-btn" id="logout" title="Logout" aria-label="Logout">⎋</button>
+        </div>
+      </header>
+
+      <div class="cards">
+        <button class="stat due" id="card-due" aria-label="Total due">
+          <span class="stat-label"><span class="ico">💰</span> <span data-t="totalDue"></span></span>
+          <span class="stat-value" id="total-due">₹0</span>
+          <span class="speak">🔊</span>
+        </button>
+        <button class="stat days" id="card-days" aria-label="Days for board card">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="ring-fg"/></svg>
+          <span class="ring-text"><b id="days-n">0</b><small>/90</small></span>
+          <span class="stat-label"><span class="ico">🪪</span> <span data-t="boardCard"></span></span>
+          <span class="speak">🔊</span>
+        </button>
+      </div>
+
+      <div class="trust-strip" id="trust-strip" title="How strong the evidence is for each day"></div>
+
+      <h2 class="section-title"><span class="ico">🏗️</span> <span data-t="contractors"></span></h2>
+      <div id="contractor-list" class="list"></div>
+
+      <div class="actions">
+        <button class="btn big share" id="share-btn"><span class="ico">📤</span> <span data-t="sendRecord"></span></button>
+      </div>
+
+      <div class="try">
+        <p class="fine" data-t="trySay"></p>
+        <div class="chips" id="sample-chips"></div>
+        <form id="type-form" class="type-form"><input id="type-input" placeholder="…or type what you'd say" aria-label="Type instead of speaking"><button class="btn">↵</button></form>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <!-- LEDGER -->
+    <section id="view-ledger" class="view" hidden>
+      <header class="top"><button class="icon-btn" id="ledger-back" aria-label="Back">←</button><b id="ledger-title"></b><span></span></header>
+      <div id="ledger-sum" class="ledger-sum"></div>
+      <div id="ledger-list" class="list"></div>
+      <div class="spacer"></div>
+    </section>
+  </div>
+
+  <!-- BIG MIC (always on the main screens) -->
+  <div id="mic-bar" hidden>
+    <div id="mic-status" class="mic-status"></div>
+    <button id="mic" class="mic" aria-label="Hold and speak">
+      <span class="mic-ico">🎙️</span><span class="mic-label" data-t="bolo"></span>
+    </button>
+  </div>
+
+  <!-- CONVERSATION SHEET -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <button class="icon-btn close" id="sheet-close" aria-label="Close">✕</button>
+      <p class="heard" id="heard"></p>
+      <div class="bubble" id="bubble"></div>
+      <div id="draft" class="draft"></div>
+      <div id="numpad" class="numpad" hidden>
+        <input id="numpad-input" inputmode="numeric" placeholder="₹">
+        <button class="btn" id="numpad-ok">OK</button>
+      </div>
+      <div class="sheet-actions" id="sheet-actions">
+        <button class="btn big yes" id="btn-yes" aria-label="Yes">✓</button>
+        <button class="btn big no" id="btn-no" aria-label="No">✗</button>
+      </div>
+      <p class="fine" data-t="holdToAnswer"></p>
+      <form id="sheet-type" class="type-form"><input id="sheet-input" placeholder="…or type your answer" aria-label="Type your answer"><button class="btn">↵</button></form>
+    </div>
+  </div>
+
+  <!-- SHARE SHEET -->
+  <div id="share-sheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <button class="icon-btn close" id="share-close" aria-label="Close">✕</button>
+      <h3 data-t="sendTo"></h3>
+      <div class="audience">
+        <button data-aud="gram_sevak"><span class="ico">🏛️</span><span data-t="gramSevak"></span></button>
+        <button data-aud="contractor"><span class="ico">👷‍♂️</span><span data-t="contractor"></span></button>
+        <button data-aud="union_ngo"><span class="ico">🤝</span><span data-t="union"></span></button>
+        <button data-aud="labour_office"><span class="ico">🏢</span><span data-t="labourOffice"></span></button>
+      </div>
+      <div id="share-result" hidden>
+        <a id="share-wa" class="btn big wa" target="_blank" rel="noopener"><span class="ico">🟢</span> WhatsApp</a>
+        <a id="share-open" class="btn ghost" target="_blank" rel="noopener" data-t="openRecord"></a>
+        <p class="fine" data-t="shareNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
