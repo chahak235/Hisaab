@@ -79,4 +79,9 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, handler, init };
+// Vercel loads this file directly and needs the default export to be a function.
+function vercelHandler(req, res) { init(); return handler(req, res); }
+vercelHandler.createServer = createServer;
+vercelHandler.handler = handler;
+vercelHandler.init = init;
+module.exports = vercelHandler;
