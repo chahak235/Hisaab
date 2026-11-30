@@ -1,0 +1,19 @@
+/* Certifier view: plain, printable, readable by an official. */
+body { margin: 0; font-family: system-ui, "Segoe UI", "Noto Sans Devanagari", Roboto, sans-serif; color: #14201b; background: #f6f3ec; }
+main { max-width: 980px; margin: 0 auto; padding: 20px; }
+.hdr { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; } .logo { background: #0f3d2e; color: #fff; border-radius: 10px; width: 34px; height: 34px; display: grid; place-items: center; font-weight: 800; }
+.muted { color: #5b6660; } h1 { font-size: 1.5rem; margin: 18px 0 4px; } h2 { font-size: 1.1rem; margin: 26px 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.box { background: #fff; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px; border-top: 5px solid #cfc8b8; }
+.box b { font-size: 1.8rem; } .box small, .box span { color: #5b6660; font-size: .82rem; }
+.box.strong { border-top-color: #0f7a4a; } .box.medium { border-top-color: #b7791f; } .box.self { border-top-color: #8a948f; } .box.conflict { border-top-color: #c53030; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .9rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #eee7d9; text-align: left; } th { background: #efe9dc; font-weight: 700; }
+tr.conflict td { background: #fdecec; } .mono { font-family: ui-monospace, monospace; font-size: .78rem; color: #6b7280; }
+.btn { border: 0; border-radius: 12px; padding: 10px 16px; background: #0f3d2e; color: #fff; font-weight: 700; cursor: pointer; font: inherit; }
+.btn.ghost { background: #fff; color: #0f3d2e; border: 2px solid #0f3d2e; }
+.verify textarea { width: 100%; min-height: 70px; border-radius: 10px; border: 2px solid #e3ddd0; padding: 10px; font: inherit; margin-bottom: 8px; box-sizing: border-box; }
+.ok { background: #e9f6ef; color: #0f7a4a; padding: 12px; border-radius: 12px; font-weight: 700; }
+.note { color: #5b6660; font-size: .85rem; margin-top: 24px; border-top: 1px solid #e3ddd0; padding-top: 12px; }
+@media print { body { background: #fff; } .no-print { display: none !important; } .box, table { border: 1px solid #ddd; } }

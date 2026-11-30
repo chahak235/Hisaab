@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hisaab · Work record for verification</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/certify.css">
+</head>
+<body>
+  <main id="root">
+    <header class="hdr">
+      <div class="brand"><span class="logo">₹</span> <b>Hisaab</b> <span class="muted">work record for verification</span></div>
+      <button id="print" class="btn ghost no-print">🖨️ Print / Save PDF</button>
+    </header>
+    <p id="msg" class="muted">Loading…</p>
+    <section id="rec" hidden>
+      <h1><span id="w-name"></span>: <span id="w-days"></span> days of construction work</h1>
+      <p class="muted">In the 12 months up to today · <span id="w-range"></span> · shared for: <b id="w-aud"></b></p>
+
+      <div class="grid">
+        <div class="box"><small>Days logged (last 12 months)</small><b id="k-days"></b><span id="k-90"></span></div>
+        <div class="box strong"><small>🟢 Strong evidence</small><b id="k-strong"></b><span>location matched + 2 or more co-workers</span></div>
+        <div class="box medium"><small>🟡 Medium</small><b id="k-medium"></b><span>location matched or 1 co-worker</span></div>
+        <div class="box self"><small>⚪ Self-reported</small><b id="k-self"></b><span>worker's word only</span></div>
+        <div class="box conflict"><small>🔴 Conflicting</small><b id="k-conflict"></b><span>co-workers logged different hours</span></div>
+        <div class="box"><small>Record integrity</small><b id="k-chain"></b><span id="k-chain-d"></span></div>
+      </div>
+
+      <h2>By contractor / site</h2>
+      <table><thead><tr><th>Contractor</th><th>Site</th><th>Days</th><th>From</th><th>To</th><th>🟢</th><th>🟡</th><th>⚪</th><th>🔴</th></tr></thead><tbody id="t-contractors"></tbody></table>
+
+      <h2>Every day</h2>
+      <table><thead><tr><th>Date</th><th>Contractor</th><th>Hours</th><th>Evidence</th><th>Co-workers agree / disagree</th><th>Location</th><th>Fingerprint</th></tr></thead><tbody id="t-days"></tbody></table>
+
+      <div id="verify-box" class="verify no-print" hidden>
+        <h2>Certifier action</h2>
+        <textarea id="v-note" placeholder="Note (optional), e.g. 'Checked with contractor on phone'"></textarea>
+        <button id="v-btn" class="btn">✅ I have reviewed this record</button>
+      </div>
+      <p id="verified" class="ok" hidden></p>
+
+      <p class="note">This record was kept by the worker using Hisaab, by voice, day by day. Entries are fingerprint-chained so later edits are detectable.
+        It <b>supports</b> the official 90-day work certificate; it does not replace it. The certifying authority decides.</p>
+    </section>
+  </main>
+  <script src="/certify.js"></script>
+</body>
+</html>
