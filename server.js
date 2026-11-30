@@ -46,28 +46,37 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-function createServer() {
-  return http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://localhost');
-    try {
-      if (url.pathname.startsWith('/api/')) return await api.handle(req, res, url);
-      if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
-      return serveStatic(req, res, url.pathname);
-    } catch (e) {
-      const status = e.status || 500;
-      if (status === 500) console.error('[server]', e);
-      if (!res.headersSent) { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: status === 500 ? 'server_error' : e.message })); }
-    }
-  });
+// One request handler, used by the normal server AND by the Vercel function (api/index.js).
+async function handler(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  try {
+    if (url.pathname.startsWith('/api/')) return await api.handle(req, res, url);
+    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+    return serveStatic(req, res, url.pathname);
+  } catch (e) {
+    const status = e.status || 500;
+    if (status === 500) console.error('[server]', e);
+    if (!res.headersSent) { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: status === 500 ? 'server_error' : e.message })); }
+  }
+}
+
+function createServer() { return http.createServer(handler); }
+
+// Open the database and add demo data once per process.
+let initialized = false;
+function init() {
+  if (initialized) return;
+  db.open();
+  if (seed()) console.log('[seed] demo data created (Ramesh: 9000000001 / PIN 1234)');
+  initialized = true;
 }
 
 if (require.main === module) {
-  db.open();
-  if (seed()) console.log('[seed] demo data created (Ramesh: 9000000001 / PIN 1234)');
+  init();
   createServer().listen(PORT, () => {
     console.log(`Hisaab running on http://localhost:${PORT}`);
     console.log(process.env.GROQ_API_KEY ? 'Voice: Groq Whisper + AI extraction ON' : 'Voice: GROQ_API_KEY not set -> browser speech + built-in parser');
   });
 }
 
-module.exports = { createServer };
+module.exports = { createServer, handler, init };

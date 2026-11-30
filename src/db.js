@@ -63,7 +63,9 @@ CREATE TABLE IF NOT EXISTS audit_log (
 let db = null;
 
 function open(dbPath) {
-  const p = dbPath || process.env.DB_PATH || path.join(__dirname, '..', 'data', 'hisaab.db');
+  // On Vercel only /tmp is writable (and it resets on cold starts: fine for the demo).
+  const fallback = process.env.VERCEL ? '/tmp/hisaab.db' : path.join(__dirname, '..', 'data', 'hisaab.db');
+  const p = dbPath || process.env.DB_PATH || fallback;
   if (p !== ':memory:') fs.mkdirSync(path.dirname(p), { recursive: true });
   db = new DatabaseSync(p);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
