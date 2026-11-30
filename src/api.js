@@ -285,7 +285,8 @@ async function handle(req, res, url) {
     const s = db.createShare(u.sub, audience);
     const rec = buildRecord(u.sub);
     const me = db.getUser(u.sub);
-    const origin = (process.env.PUBLIC_URL || `http://${req.headers.host}`).replace(/\/$/, '');
+    const proto = String(req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
+    const origin = (process.env.PUBLIC_URL || `${proto === 'https' ? 'https' : 'http'}://${req.headers.host}`).replace(/\/$/, '');
     const link = `${origin}/c/${s.token}`;
     const text = `Hisaab work record: ${me.name}, ${rec.days.length} days of construction work in the last 12 months ` +
       `(${rec.trust.strong} strong, ${rec.trust.medium} medium, ${rec.trust.self} self-reported, ${rec.trust.conflict} conflicting). ` +
