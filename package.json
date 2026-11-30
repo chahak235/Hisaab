@@ -1,0 +1,15 @@
+{
+  "name": "hisaab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hisaab: a spoken work-and-wage diary for India's construction workers",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "license": "MIT"
+}
